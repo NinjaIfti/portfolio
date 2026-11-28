@@ -18,7 +18,8 @@
 
 \definecolor{accent}{HTML}{1A1A1A}
 \definecolor{muted}{HTML}{5A5A5A}
-\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+\definecolor{linkblue}{HTML}{1F4E8C}
+\hypersetup{colorlinks=true, urlcolor=linkblue, linkcolor=linkblue,
   pdftitle={Iftikhar Ahmed - Research CV}, pdfauthor={Iftikhar Ahmed}}
 
 \pagestyle{fancy}
@@ -60,7 +61,7 @@
 % ---------- Header ----------
 \begin{center}
   {\fontsize{24}{28}\selectfont\bfseries Iftikhar Ahmed}\par\vspace{4pt}
-  {\large Research Assistant, Big-Matrix R\&D Lab}\par\vspace{1pt}
+  {\large Research Assistant, \href{https://lab.big-matrix.com/}{Big-Matrix R\&D Lab}}\par\vspace{1pt}
   {\itshape Seeking Master's and PhD positions}\par\vspace{5pt}
   \small
   \faEnvelope\ \href{mailto:ifti3061@gmail.com}{ifti3061@gmail.com} \quad
@@ -70,34 +71,39 @@
   \faGlobe\ \href{https://research.iftikharahmed.site/}{research.iftikharahmed.site} \quad
   \faGithub\ \href{https://github.com/NinjaIfti}{NinjaIfti} \quad
   \faLinkedin\ \href{https://www.linkedin.com/in/iftikhar-ahmed-223329339/}{iftikhar-ahmed} \\[5pt]
-  \textbf{Research interests:} audio deepfake detection, adversarial robustness, cross-lingual speech processing, medical image analysis
+  \textbf{Research interests:} generative AI, adversarial robustness, speech synthesis, medical image analysis, quantum machine learning
 \end{center}
 
 % ---------- Research experience ----------
 \section{Research Experience}
 \entry{Research Assistant}{Present}
-{Big-Matrix R\&D Lab \,\textperiodcentered\, Team Leader: Prof. Mohammad Monir Uddin}{}
+{\href{https://lab.big-matrix.com/}{Big-Matrix R\&D Lab} \,\textperiodcentered\, Team Leader: Prof. Mohammad Monir Uddin}{\href{https://lab.big-matrix.com/}{lab.big-matrix.com}}
 \vspace{-4pt}
 \begin{tight}
-  \item Contribute to model training workflows supporting the lab's research projects in AI for healthcare.
-  \item Assist in academic paper writing and manuscript preparation.
-  \item Perform data collection, annotation and segmentation for research datasets.
+  \item Lead the lab's foundation-model segmentation project for radiotherapy CT: designed a multi-structure
+        segmentation network on a frozen DINOv3 ViT-L/16 backbone with multi-scale adaptation, FPN fusion,
+        boundary-aware and cross-structure attention, and a deeply supervised U-Net-style decoder.
+  \item Plan and run model training as a staged ablation study, from a CNN baseline through each added module to
+        partial backbone fine-tuning, with versioned configs, checksum-verified weights and resumable GPU runs;
+        models are compared by per-structure Dice and IoU on patient-level splits.
+  \item Test whether guideline-shaped rules with a few interpretable parameters can reproduce expert lymph-node
+        clinical target volumes (CTVs) on cervical-cancer CT.
+  \item Perform data collection, annotation and segmentation of clinical imaging datasets.
+  \item Write manuscripts and research proposals with the lab's clinical partners.
 \end{tight}
 
 % ---------- Publication ----------
-\section{Publication}
+\section{Publications}
 \small
-\textbf{Iftikhar Ahmed}, Mueid Islam Arian, Nusrat Jahan Lisa.
+\pubtag{C1} \textbf{Iftikhar Ahmed}, Mueid Islam Arian, Nusrat Jahan Lisa.
 ``Mel-Spectrogram Representations for CNN Based Adversarial Defense for Audio Deepfake Detection.''
-In \textit{Proceedings of the 11th International Conference on Machine Learning Technologies (ICMLT 2026)}, Germany. IEEE, 2026.\\[2pt]
-\href{https://ieeexplore.ieee.org/document/11689539}{\faExternalLink*\ IEEE Xplore} \quad
-\href{https://doi.org/10.1109/ICMLT69916.2026.11689539}{DOI: 10.1109/ICMLT69916.2026.11689539}
-\begin{tight}
-  \item Designed and evaluated a CNN-based (Xception) adversarial defense for audio deepfake detection. Mel-spectrograms
-        reach an EER of 0.034 against 0.053 for LFCC, a 36\% relative improvement, across seven neural vocoders on WaveFake.
-  \item Implemented adaptive FGSM/PGD adversarial training, reducing EER under FGSM attack from 0.70 to 0.107 and
-        under PGD attack from 0.90 to 0.154.
-\end{tight}
+In \textit{Proceedings of the 11th International Conference on Machine Learning Technologies (ICMLT 2026)}, Germany. IEEE, 2026.
+\href{https://ieeexplore.ieee.org/document/11689539}{\underline{\faExternalLink*\ IEEE Xplore}} \quad
+\href{https://doi.org/10.1109/ICMLT69916.2026.11689539}{\underline{DOI: 10.1109/ICMLT69916.2026.11689539}}\par\vspace{5pt}
+
+\pubtag{J1} \textbf{Iftikhar Ahmed}, Adiba Rahman Namira.
+``Small-Lesion Evidence under Budgeted Whole-Slide Acquisition: A CAMELYON17 Audit with Held-Out Centres.''
+Submitted to \textit{Computers in Biology and Medicine} (Elsevier), 2026. \textit{Under review.}
 \normalsize
 
 % ---------- Education ----------
@@ -115,6 +121,25 @@ generation are compared with an LLM-as-judge evaluation.}
 
 % ---------- Projects ----------
 \section{Research Projects}
+\project{Cross-Modality CT--X-ray Correlation for Lung Cancer Follow-up}{Ongoing}
+{\href{https://lab.big-matrix.com/}{Big-Matrix R\&D Lab} with Ahsania Mission Cancer \& General Hospital \,\textperiodcentered\, PI: Prof. Mohammad Monir Uddin}
+{Patients are staged on CT but often followed up only with chest X-ray. The project builds a paired dataset of
+baseline CT and follow-up X-ray and a model that relates tumour findings on CT to their appearance on X-ray,
+towards precise tumour measurement over time. I built the data collection system: OCR of radiology reports with
+doctor and admin review, and pairing of each patient's CT and X-ray studies.}
+
+\project{When ``If'' Disappears: Lost Conditions in LLM-Simplified Discharge Instructions}{Ongoing}
+{Clinical NLP \,\textperiodcentered\, Target: ClinicalNLP Workshop at NAACL 2027}
+{Measures whether large language models drop or blur the conditions attached to discharge instructions
+(``only if'', ``until'', thresholds, durations, whom to call) when rewriting them in plain language, across
+open-weight and frontier models, with a clinician-reviewed annotation scheme and blinded scoring.}
+
+\project{ZK-QGuard: Auditable Inference for Private Quantum Cloud Services}{Ongoing \,\textperiodcentered\, Team lead}
+{Quantum machine learning \,\textperiodcentered\, Zero-knowledge proofs \,\textperiodcentered\, Five-member team}
+{Robustness certificates for quantum neural networks under finite measurement shots, with verifiable receipts
+that let a client audit a private quantum cloud's predictions. I lead the team and own the certification,
+calibration and pipeline modules.}
+
 \project{Polyp Segmentation in Colonoscopy Images}{\href{https://github.com/NinjaIfti/Bio-Segmentation}{Code}}
 {Biomedical image segmentation}
 {U-Net with an ImageNet-pretrained ResNet34 encoder on Kvasir-SEG, trained with BCE + Dice loss. Mean test Dice
@@ -131,7 +156,7 @@ generation are compared with an LLM-as-judge evaluation.}
 % ---------- Skills ----------
 \section{Technical Skills}
 \begin{tight}
-  \item[] \textbf{Machine learning:} PyTorch, scikit-learn, NumPy, Hugging Face, CNNs (Xception, U-Net, ResNet), YOLOv5, Whisper, adversarial training (FGSM, PGD)
+  \item[] \textbf{Machine learning:} PyTorch, scikit-learn, NumPy, Hugging Face, CNNs (Xception, U-Net, ResNet), vision transformers (DINOv3), YOLOv5, Whisper, open-weight LLMs (Qwen, Llama, Gemma), Qiskit, adversarial training (FGSM, PGD)
   \item[] \textbf{Languages \& tools:} Python, \LaTeX, Git, Kaggle and Colab GPU workflows
 \end{tight}
 
